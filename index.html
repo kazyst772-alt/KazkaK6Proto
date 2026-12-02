@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azka — Creative & Full-Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #030508;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Cahaya Biru Muda di Latar Obsidian */
+    @keyframes floatBlob1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(35px, -45px) scale(1.08); }
+      66% { transform: translate(-25px, 25px) scale(0.95); }
+    }
+
+    @keyframes floatBlob2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(-45px, 35px) scale(1.12); }
+      66% { transform: translate(30px, -30px) scale(0.92); }
+    }
+
+    .liquid-orb-1 {
+      animation: floatBlob1 15s ease-in-out infinite;
+    }
+
+    .liquid-orb-2 {
+      animation: floatBlob2 19s ease-in-out infinite;
+    }
+
+    /* Efek Utama Obsidian Liquid Glass */
+    .obsidian-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.55) 0%,
+        rgba(3, 7, 18, 0.72) 100%
+      );
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 
+        0 10px 40px -10px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px 0 rgba(186, 230, 253, 0.22);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                  border-color 0.3s ease, 
+                  box-shadow 0.3s ease;
+    }
+
+    .obsidian-glass:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 
+        0 16px 45px -10px rgba(14, 165, 233, 0.22),
+        inset 0 1px 1px 0 rgba(186, 230, 253, 0.38);
+    }
+
+    /* Pill / Badge Kaca Gelap */
+    .obsidian-pill {
+      background: rgba(14, 165, 233, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    /* Animasi Modal Popup */
+    .modal-enter {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- OBSIDIAN BACKGROUND + CYAN LIGHT ORBS -->
+  <div class="fixed inset-0 -z-20 w-full h-full overflow-hidden bg-[#030508]">
+    <!-- Pattern Grid Halus -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e90a_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e90a_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+
+    <!-- Bola Cahaya Biru Muda (Cyan / Sky) -->
+    <div class="liquid-orb-1 absolute -top-28 -left-24 w-[26rem] h-[26rem] rounded-full bg-sky-500/20 blur-[120px] pointer-events-none"></div>
+    <div class="liquid-orb-2 absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-cyan-400/15 blur-[130px] pointer-events-none"></div>
+    <div class="liquid-orb-1 absolute -bottom-32 left-1/4 w-[24rem] h-[24rem] rounded-full bg-blue-600/20 blur-[120px] pointer-events-none"></div>
+  </div>
+
+  <!-- NAVBAR MENGAMBANG -->
+  <header class="sticky top-4 z-40 px-4">
+    <nav class="max-w-5xl mx-auto obsidian-glass rounded-full px-6 py-3 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-lg tracking-tight flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] animate-pulse"></span>
+        <span>AZKA<span class="text-sky-400">.DEV</span></span>
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-sky-300 transition">Tentang</a>
+        <a href="#projects" class="hover:text-sky-300 transition">Project</a>
+        <a href="#stack" class="hover:text-sky-300 transition">Tech Stack</a>
+      </div>
+      <a href="#contact" class="obsidian-pill hover:bg-sky-400/20 text-sky-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+        Hubungi Gw
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 pt-10 pb-20 space-y-8">
+
+    <!-- HERO SECTION (BENTO TOP) -->
+    <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card Utama: Perkenalan -->
+      <div class="md:col-span-2 obsidian-glass rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 obsidian-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-sky-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+            Available for Freelance & Collab
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            Halo, gw <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-400">Azka</span>.
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            Full-Stack Web Developer & Automation Engineer. Fokus ngebangun aplikasi web modern, sistem bot WhatsApp & Telegram multi-tenant, serta integrasi payment gateway otomatis.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3 rounded-2xl hover:bg-sky-300 transition shadow-[0_0_25px_rgba(56,189,248,0.35)]">
+            Lihat Karya Gw
+          </a>
+          <a href="https://t.me/iyakatanyakazy" target="_blank" class="obsidian-pill hover:bg-sky-400/20 text-sky-100 font-semibold text-sm px-6 py-3 rounded-2xl transition">
+            Telegram @azkala
+          </a>
+        </div>
+      </div>
+
+      <!-- Card Samping: Foto Profil Custom & Stats -->
+      <div class="obsidian-glass rounded-3xl p-7 flex flex-col justify-between">
+        <div class="flex items-center gap-4 md:block md:space-y-4">
+          <!-- FOTO PROFIL CUSTOM (Ganti link gambar di src="..." di bawah) -->
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-sky-400/50 shadow-[0_0_20px_rgba(56,189,248,0.25)] bg-slate-900 shrink-0">
+            <img 
+              src="https://files.catbox.moe/fyu7yw.jpg?q=80&w=400&auto=format&fit=crop" 
+              alt="Foto Profil Azka" 
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <!-- Fallback kalau link gambar error -->
+            <div class="hidden w-full h-full items-center justify-center text-2xl font-extrabold text-sky-400">
+              AZ
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-bold text-lg text-white">M. Azka</h2>
+            <p class="text-xs text-sky-300/80">Founder @indecision • Indonesia</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-sky-400/15">
+          <div class="obsidian-pill rounded-2xl p-3.5">
+            <p class="text-2xl font-extrabold text-sky-400">15+</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">Web & Bot Deployed</p>
+          </div>
+          <div class="obsidian-pill rounded-2xl p-3.5">
+            <p class="text-2xl font-extrabold text-cyan-300">24/7</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">Server Uptime</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK BAR -->
+    <section id="stack" class="obsidian-glass rounded-3xl p-6 sm:p-7">
+      <p class="text-xs uppercase tracking-widest text-sky-300/70 font-semibold mb-4">Core Technologies</p>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Next.js</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Node.js</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Tailwind CSS</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">MongoDB</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Baileys WA API</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Python</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Flutter / Dart</span>
+        <span class="obsidian-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-100">Vercel & Pterodactyl</span>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS (KLIK CARD UNTUK POPUP) -->
+    <section id="projects" class="space-y-5">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Project Pilihan</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Tap card project buat lihat preview & link demo</p>
+        </div>
+        <span class="text-xs text-sky-400/80 font-medium">2026 Archive</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <article onclick="openProjectModal('ubot')" class="cursor-pointer group obsidian-glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="obsidian-pill text-[11px] font-semibold px-3 py-1 rounded-full text-sky-300">WhatsApp Automation</span>
+              <span class="text-slate-400 text-xs">v2.0</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2 group-hover:text-sky-300 transition">Ubot KazkaK6 Multi-Tenant</h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+              Sistem manajemen userbot WhatsApp berbasis Node.js & Baileys dengan kontrol akses role, pairing-code auth, serta fitur media downloader & broadcast otomatis.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center justify-between text-xs text-slate-400">
+            <span>Node.js • Baileys • Pterodactyl</span>
+            <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">Preview →</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article onclick="openProjectModal('store')" class="cursor-pointer group obsidian-glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="obsidian-pill text-[11px] font-semibold px-3 py-1 rounded-full text-cyan-300">E-Commerce & API</span>
+              <span class="text-slate-400 text-xs">Live</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2 group-hover:text-sky-300 transition">Indecision Digital Store</h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+              Platform toko produk digital dengan sistem autentikasi akun, database MongoDB, dan verifikasi pembayaran QRIS otomatis terintegrasi bot Telegram.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center justify-between text-xs text-slate-400">
+            <span>Full-Stack • MongoDB • QRIS</span>
+            <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">Preview →</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article onclick="openProjectModal('portal')" class="cursor-pointer group obsidian-glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="obsidian-pill text-[11px] font-semibold px-3 py-1 rounded-full text-blue-300">Web App</span>
+              <span class="text-slate-400 text-xs">Next.js</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2 group-hover:text-sky-300 transition">Class Portal & Ledger</h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+              Aplikasi manajemen kelas real-time lengkap dengan pencatatan kas, rekap absensi, galeri kenangan, live chat, dan sistem registrasi kode undangan.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center justify-between text-xs text-slate-400">
+            <span>Next.js • Tailwind • MongoDB</span>
+            <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">Preview →</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section id="contact" class="obsidian-glass rounded-3xl p-8 text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold">Punya Ide Project Menarik?</h2>
+      <p class="text-sm text-slate-300 max-w-md mx-auto">
+        Diskusiin langsung kebutuhan web, custom bot, atau integrasi sistem lo bareng gw.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <a href="https://t.me/iyakatanyakazy" target="_blank" class="bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3 rounded-2xl hover:bg-sky-300 transition shadow-[0_0_25px_rgba(56,189,248,0.35)]">
+          Chat via Telegram
+        </a>
+        <a href="https://github.com/kazyst772-alt" target="_blank" class="obsidian-pill hover:bg-sky-400/20 text-sky-100 font-semibold text-sm px-6 py-3 rounded-2xl transition">
+          GitHub Profile
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POPUP MODAL DETAIL PROJECT -->
+  <div id="projectModal" onclick="closeProjectModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div onclick="event.stopPropagation()" class="modal-enter obsidian-glass w-full max-w-lg rounded-3xl overflow-hidden border border-sky-400/40 shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
+      
+      <!-- Gambar Preview Project -->
+      <div class="relative h-52 sm:h-60 w-full bg-slate-950 overflow-hidden">
+        <img id="modalImage" src="https://files.catbox.moe/2rbwv0.png" alt="Preview Project" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent"></div>
+        
+        <!-- Tombol Close (X) -->
+        <button onclick="closeProjectModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/60 border border-white/20 text-white hover:bg-sky-400 hover:text-slate-950 flex items-center justify-center font-bold transition">
+          ✕
+        </button>
+
+        <!-- Badge Kategori di atas Gambar -->
+        <span id="modalCategory" class="absolute bottom-3 left-5 obsidian-pill text-xs font-semibold px-3 py-1 rounded-full text-sky-300">
+          Category
+        </span>
+      </div>
+
+      <!-- Isi Deskripsi & Link Demo -->
+      <div class="p-6 sm:p-7 space-y-4">
+        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white">Judul Project</h3>
+        
+        <p id="modalDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Deskripsi lengkap project bakal muncul di sini.
+        </p>
+
+        <!-- Tech Tags -->
+        <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+
+        <!-- Tombol Aksi -->
+        <div class="pt-4 flex items-center gap-3">
+          <a id="modalDemoLink" href="#" target="_blank" class="flex-1 text-center bg-sky-400 text-slate-950 font-bold text-sm py-3 px-5 rounded-2xl hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+            Buka Live Demo ↗
+          </a>
+          <button onclick="closeProjectModal()" class="obsidian-pill hover:bg-white/15 text-slate-200 font-semibold text-sm py-3 px-5 rounded-2xl transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT DATA & KONTROL MODAL -->
+  <script>
+    // EDIT DATA PROJECT, LINK GAMBAR PUBLIK, & LINK DEMO DI SINI
+    const projectsData = {
+      ubot: {
+        category: "WhatsApp Automation",
+        title: "Ubot Zkaa Multi-Tenant",
+        image: "https://files.catbox.moe/2rbwv0.png?q=80&w=1000&auto=format&fit=crop",
+        description: "Sistem userbot WhatsApp multi-sesi berbasis Node.js dan library Baileys. Dilengkapi fitur login via pairing code, manajemen hak akses user, perintah broadcast grup otomatis, konversi audio ke stiker, serta media downloader.",
+        tags: ["Node.js", "Baileys", "Pterodactyl", "REST API"],
+        demoUrl: "https://t.me/iyakatanyakazy"
+      },
+      store: {
+        category: "E-Commerce & Payment API",
+        title: "Indecision Digital Store",
+        image: "https://files.catbox.moe/ff2yav.jpg?q=80&w=1000&auto=format&fit=crop",
+        description: "Website toko digital dan portofolio dengan autentikasi akun pengguna, penyimpanan database MongoDB, serta sistem pembayaran QRIS dinamis otomatis yang terhubung langsung dengan notifikasi bot Telegram.",
+        tags: ["Full-Stack", "MongoDB", "QRIS Gateway", "Telegram Bot"],
+        demoUrl: "https://t.me/iyakatanyakazy"
+      },
+      portal: {
+        category: "Full-Stack Web App",
+        title: "Class Portal & Ledger",
+        image: "https://files.catbox.moe/4hmch1.jpg?q=80&w=1000&auto=format&fit=crop",
+        description: "Platform manajemen kelas berbasis Next.js dengan sistem registrasi kode undangan untuk pengurus dan anggota. Mencakup pencatatan kas keluar-masuk, rekap kehadiran harian, galeri foto, serta ruang obrolan real-time.",
+        tags: ["Next.js", "Tailwind CSS", "MongoDB", "Vercel"],
+        demoUrl: "https://t.me/iyakatanyakazy"
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTags = document.getElementById('modalTags');
+    const modalDemoLink = document.getElementById('modalDemoLink');
+
+    function openProjectModal(projectKey) {
+      const data = projectsData[projectKey];
+      if (!data) return;
+
+      modalImage.src = data.image;
+      modalCategory.textContent = data.category;
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.description;
+      modalDemoLink.href = data.demoUrl;
+
+      // Render tags teknologi
+      modalTags.innerHTML = data.tags
+        .map(tag => `<span class="obsidian-pill px-3 py-1 rounded-lg text-[11px] font-medium text-sky-200">${tag}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal kalau pencet tombol ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+  </script>
+  
+      <!-- ========================================================= -->
+  <!-- WELCOME POPUP: ISI HATI / MOTIVASI HARI INI (AUTO-SYNC)   -->
+  <!-- ========================================================= -->
+  <div id="welcomeMoodModal" onclick="closeMoodModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div onclick="event.stopPropagation()" class="modal-enter obsidian-glass w-full max-w-md rounded-3xl p-6 sm:p-7 border border-sky-400/40 shadow-[0_25px_70px_rgba(0,0,0,0.95)] relative">
+      
+      <!-- Tombol Tutup Pojok Kanan Atas -->
+      <button onclick="closeMoodModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 border border-sky-400/25 text-slate-300 hover:bg-sky-400 hover:text-slate-950 flex items-center justify-center text-xs font-bold transition">
+        ✕
+      </button>
+
+      <!-- Header: Ruang Foto Profil + Nama & Status Hari Ini -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-[0_0_20px_rgba(56,189,248,0.3)] bg-slate-900 shrink-0">
+          <!-- GANTI LINK FOTO PROFIL LO DI SINI -->
+          <img 
+            src="https://files.catbox.moe/89vffn.jpg?q=80&w=400&auto=format&fit=crop" 
+            alt="Azka Profile" 
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center text-lg font-extrabold text-sky-400">
+            AZ
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-extrabold text-base text-white">Catatan Azka</h3>
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+          </div>
+          <p id="moodDate" class="text-xs text-sky-300/80 mt-0.5">Daily Note • Hari ini</p>
+        </div>
+      </div>
+
+      <!-- Kotak Teks Isi Hati / Motivasi -->
+      <div class="obsidian-pill rounded-2xl p-4 sm:p-5 bg-sky-950/25 border border-sky-400/20">
+        <p id="moodText" class="text-sm sm:text-[15px] text-slate-100 leading-relaxed whitespace-pre-line">
+          Memuat catatan hari ini...
+        </p>
+      </div>
+
+      <!-- Tombol Lanjut Masuk ke Web -->
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeMoodModal()" class="w-full bg-sky-400 text-slate-950 font-bold text-sm py-3 px-5 rounded-2xl hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+          Masuk ke Portofolio →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const moodModal = document.getElementById('welcomeMoodModal');
+    const moodTextEl = document.getElementById('moodText');
+    const moodDateEl = document.getElementById('moodDate');
+
+    function closeMoodModal() {
+      moodModal.classList.add('hidden');
+      moodModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Jalan otomatis pas pengunjung pertama kali buka web
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/mood');
+        const data = await res.json();
+        moodTextEl.textContent = data.text;
+        moodDateEl.textContent = `Daily Note • ${data.date}`;
+      } catch (err) {
+        moodTextEl.textContent = "Tetap fokus bangun karya pelan-pelan. Konsistensi kecil hari ini bakal jadi hasil besar nanti.";
+      }
+
+      // Munculkan popup dengan sedikit jeda biar transisinya halus
+      setTimeout(() => {
+        moodModal.classList.remove('hidden');
+        moodModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }, 450);
+    });
+  </script>
+
+</body>
+</html>
